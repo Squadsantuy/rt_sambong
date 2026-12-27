@@ -1,7 +1,7 @@
 /* Konfigurasi Supabase untuk Website RT */
 window.SUPABASE_CFG = {
   url: 'https://pqcurgbtyleearblxfqg.supabase.co',
-  anonKey: 'SB_PUBLISHABLE_KEY_ANDA',
+  anonKey: 'sb_publishable_wjvoksrSPnFiLbWZrEyuJQ_i3Ma2lrM',
   table: 'rt_store',
-  rowId: 'sambong-rt'
+  rowId: 'rt-utama'
 };
