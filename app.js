@@ -116,22 +116,25 @@
         tampilan: tampilan,
         updated_at: new Date().toISOString()
       }];
-      fetch(endpoint, {
+            fetch(endpoint, {
         method: 'POST',
         headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
         body: JSON.stringify(payload)
       })
         .then(function (res) {
           sedangMenyimpan = false;
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!res.ok) {
+            return res.text().then(function (txt) {
+              throw new Error('HTTP ' + res.status + ' ' + txt.slice(0, 80));
+            });
+          }
           setStatusSync('Tersimpan', 'ok');
         })
-        .catch(function () {
+        .catch(function (err) {
           sedangMenyimpan = false;
           setStatusSync('Gagal cloud', 'err');
-          toast('Perubahan tersimpan lokal, gagal kirim ke Supabase', 'bahaya');
+          toast((err && err.message) || 'Gagal kirim ke Supabase', 'bahaya');
         });
-    }, 250);
   }
 
   function mulaiRealtime() {
