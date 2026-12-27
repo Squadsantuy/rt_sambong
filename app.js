@@ -419,8 +419,10 @@
       '<rect class="il-jalan" x="0" y="200" width="440" height="24"/><path class="il-marka" d="M10 213h420"/></svg>';
   }
   function halPublik() {
+    function halPublik() {
     if (G.hero) window.__ilustrasi = ilustrasiKampung();
     var ag = infoDatang(), dekat = ag[0], peng = pengumumanUrut();
+    var kmPublik = kasBulan(bulanKey());
     var mundur = '';
     if (dekat) { var sel = Math.round((new Date(dekat.tgl + 'T00:00') - new Date(hariIni() + 'T00:00')) / 864e5); mundur = '<div class="hitung-mundur"><span class="titik"></span><b>' + (sel === 0 ? 'Hari ini' : sel === 1 ? 'Besok' : sel + ' hari lagi') + '</b>' + e(dekat.judul) + '</div>'; }
     var sek = D.pengurus.filter(function (p) { return /sekretaris/i.test(p.jabatan) && p.wa; })[0] || D.pengurus.filter(function (p) { return p.wa; })[0];
@@ -448,8 +450,10 @@
         return '<li class="pengurus-kartu"><span class="avatar">' + e(inisial(p.nama)) + gbr(p.foto || (G.pengurus || [])[i], 'Foto ' + p.nama, 'avatar-foto') + '</span><div class="utama-baris"><b>' + e(p.nama) + '</b><small>' + e(p.jabatan) + '</small></div>' + (p.wa ? '<a class="btn btn-wa btn-kecil" target="_blank" rel="noopener" href="' + waLink(p.wa, 'Assalamualaikum ' + p.jabatan + ' ' + namaRT() + ', saya warga ingin bertanya…') + '" aria-label="Chat WhatsApp ' + e(p.nama) + '">' + ik('wa') + 'Chat</a>' : '') + '</li>';
       }).join('') + '</ul><p style="color:var(--redup);font-size:13px;margin:12px 0 0">Sekretariat: ' + e(D.pengaturan.alamat) + '</p></section>' +
       '<section class="kartu warga-kita"><h2>Warga kita</h2><div class="grid" style="grid-template-columns:1fr 1fr"><div class="stat p-hijau"><div class="label">Kepala keluarga</div><div class="nilai" data-hitung="' + D.kk.length + '">0</div></div><div class="stat p-kuning"><div class="label">Jiwa</div><div class="nilai" data-hitung="' + jiwaTotal() + '">0</div></div></div></section>' +
+      '<section class="kartu kas-publik"><h2>Kas RT</h2><div class="grid" style="grid-template-columns:1fr"><div class="stat p-ungu"><div class="label">Saldo kas saat ini</div><div class="nilai" data-rp data-hitung="' + saldo() + '">0</div><div class="sub"><span class="masuk">+' + rpPendek(kmPublik.masuk) + '</span> · <span class="keluar">−' + rpPendek(kmPublik.keluar) + '</span> ' + e(BULAN[new Date().getMonth()]) + '</div></div></div></section>' +
       '</div></div>' + galeri();
   }
+
   function galeri() {
     var g = (G.galeri || []).filter(function (x) { return x && x.src; });
     if (!g.length) return '';
