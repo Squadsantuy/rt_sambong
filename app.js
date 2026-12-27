@@ -66,19 +66,22 @@
   var simpanTimer = null;
   var sedangMenyimpan = false;
 
-  function setStatusSync(teks, tipe) {
+    function setStatusSync(teks, tipe) {
     var el = $('#statusSync');
     if (!el) return;
     el.textContent = teks;
-    el.className = 'lencana ' + (tipe === 'ok' ? '' : tipe === 'err' ? 'bahaya' : 'netral');
+    el.className = 'lencana ' + (tipe === 'ok' ? 'ok' : tipe === 'err' ? 'bahaya' : 'netral');
   }
 
   function sbHeaders(extra) {
-    return Object.assign({
+    var h = {
       'apikey': SB.anonKey,
-      'Authorization': 'Bearer ' + SB.anonKey,
       'Content-Type': 'application/json'
-    }, extra || {});
+    };
+    if (/^eyJ/.test(String(SB.anonKey || ''))) {
+      h['Authorization'] = 'Bearer ' + SB.anonKey;
+    }
+    return Object.assign(h, extra || {});
   }
 
   function muatCloud(cb) {
@@ -103,7 +106,7 @@
       });
   }
 
-  function simpanCloud() {
+    function simpanCloud() {
     if (!sbAktif || DEMO) return;
     clearTimeout(simpanTimer);
     simpanTimer = setTimeout(function () {
@@ -116,7 +119,7 @@
         tampilan: tampilan,
         updated_at: new Date().toISOString()
       }];
-            fetch(endpoint, {
+      fetch(endpoint, {
         method: 'POST',
         headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
         body: JSON.stringify(payload)
@@ -135,7 +138,9 @@
           setStatusSync('Gagal cloud', 'err');
           toast((err && err.message) || 'Gagal kirim ke Supabase', 'bahaya');
         });
+    }, 350);
   }
+
 
   function mulaiRealtime() {
     if (!sbAktif || typeof WebSocket === 'undefined') return;
