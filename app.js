@@ -418,7 +418,6 @@
       orang(150, 'o1', true) + orang(264, 'o2', true) +
       '<rect class="il-jalan" x="0" y="200" width="440" height="24"/><path class="il-marka" d="M10 213h420"/></svg>';
   }
-  function halPublik() {
     function halPublik() {
     if (G.hero) window.__ilustrasi = ilustrasiKampung();
     var ag = infoDatang(), dekat = ag[0], peng = pengumumanUrut();
