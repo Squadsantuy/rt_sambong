@@ -60,8 +60,8 @@
 
   /* ========== 2. Data, penyimpanan & Supabase ========== */
   var D;
-  var SB = window.SUPABASE_CFG || {};
-  var sbAktif = !!(SB.url && SB.anonKey && !/https://pqcurgbtyleearblxfqg.supabase.co|sb_publishable_wjvoksrSPnFiLbWZrEyuJQ_i3Ma2lrM/.test(SB.url + SB.anonKey));
+    var SB = window.SUPABASE_CFG || {};
+  var sbAktif = !!(SB.url && SB.anonKey && !/YOUR-PROJECT-REF|YOUR_SUPABASE_ANON_KEY/.test(SB.url + SB.anonKey));
   var sbSocket = null;
   var simpanTimer = null;
   var sedangMenyimpan = false;
