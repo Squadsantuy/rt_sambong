@@ -7,7 +7,7 @@ window.GAMBAR = {
   pengurus: ['img/pengurus-1.svg', 'img/pengurus-2.svg', 'img/pengurus-3.svg', 'img/pengurus-4.svg'], // urut sesuai daftar pengurus (1:1, 400×400)
   galeri: [                             // galeri kegiatan (4:3, 800×600)
     { src: 'img/Gapura sambong.png', ket: 'Gapura Sambong' },
-    { src: 'img/galeri-2.svg', ket: 'Ronda malam' },
+    { src: 'img/mushola.png', ket: 'Mushola Rt3/Rw2 Sambong' },
     { src: 'img/galeri-3.svg', ket: 'Lomba 17 Agustus' },
     { src: 'img/galeri-4.svg', ket: 'Posyandu balita' }
   ]
