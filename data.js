@@ -6,7 +6,7 @@ window.GAMBAR = {
   hero: '',                             // foto lingkungan di beranda (1600×1000). Contoh: 'img/hero-lingkungan.svg'. Kosong = ilustrasi bawaan
   pengurus: ['img/pengurus-1.svg', 'img/pengurus-2.svg', 'img/pengurus-3.svg', 'img/pengurus-4.svg'], // urut sesuai daftar pengurus (1:1, 400×400)
   galeri: [                             // galeri kegiatan (4:3, 800×600)
-    { src: 'img/galeri-1.svg', ket: 'Kerja bakti selokan' },
+    { src: 'img/Gapura sambong.png', ket: 'Gapura Sambong' },
     { src: 'img/galeri-2.svg', ket: 'Ronda malam' },
     { src: 'img/galeri-3.svg', ket: 'Lomba 17 Agustus' },
     { src: 'img/galeri-4.svg', ket: 'Posyandu balita' }
