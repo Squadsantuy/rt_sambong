@@ -463,3 +463,115 @@ html.mode-pilih [data-pilih-hover] { outline: 2px solid var(--tema-aksen) !impor
 @media (prefers-reduced-motion: reduce) { .galeri-item:hover img { transform: none; } }
 .tautan-luar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px auto 12px; padding: 0 16px; }
 body.panel .tautan-luar.hanya-publik { display: none; }
+
+/* Tautan luar & visibilitas publik */
+.tautan-luar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto 12px;
+  padding: 0 16px;
+}
+body.panel .tautan-luar.hanya-publik,
+body.panel .artikel-wadah {
+  display: none;
+}
+
+/* Rincian Kas RT saat diklik */
+.kas-kartu-klik {
+  cursor: pointer;
+}
+.kas-rincian {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(0, 0, 0, .14);
+}
+.kas-rincian-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13.5px;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+.kas-rincian-item:last-child {
+  border-bottom: 0;
+}
+
+/* Carousel artikel horizontal */
+.artikel-wadah {
+  margin-top: 22px;
+}
+.artikel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 2px 2px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.artikel-track::-webkit-scrollbar {
+  height: 6px;
+}
+.artikel-track::-webkit-scrollbar-thumb {
+  background: rgba(44, 110, 73, .28);
+  border-radius: 999px;
+}
+.artikel-kartu {
+  flex: 0 0 min(82vw, 310px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.artikel-kartu:hover {
+  transform: translateY(-2px);
+}
+.artikel-sampul {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--permukaan);
+}
+.artikel-badan {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.artikel-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--redup);
+}
+.artikel-judul {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.artikel-ringkas {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--redup);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.artikel-baca {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tema-utama);
+}
+
