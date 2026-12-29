@@ -1,0 +1,26 @@
+[
+  {
+    "judul": "Panduan Layanan Surat Pengantar RT 03",
+    "ringkas": "Alur singkat mengurus surat pengantar domisili, SKCK, dan keperluan warga.",
+    "tanggal": "2026-12-20",
+    "kategori": "Layanan",
+    "gambar": "img/galeri-1.svg",
+    "url": "artikel/layanan-surat-pengantar.html"
+  },
+  {
+    "judul": "Transparansi Kas & Iuran Bulanan Warga",
+    "ringkas": "Ringkasan pengelolaan iuran bulanan dan pos pengeluaran rutin lingkungan.",
+    "tanggal": "2026-12-15",
+    "kategori": "Keuangan",
+    "gambar": "img/galeri-2.svg",
+    "url": "artikel/transparansi-kas-rt.html"
+  },
+  {
+    "judul": "Jadwal Ronda & Keamanan Lingkungan",
+    "ringkas": "Pembagian tugas jaga malam dan nomor kontak darurat warga Sambong.",
+    "tanggal": "2026-12-10",
+    "kategori": "Keamanan",
+    "gambar": "img/galeri-3.svg",
+    "url": "artikel/jadwal-ronda-sambong.html"
+  }
+]
