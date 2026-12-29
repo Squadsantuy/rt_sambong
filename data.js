@@ -8,7 +8,7 @@ window.GAMBAR = {
   galeri: [                             // galeri kegiatan (4:3, 800×600)
     { src: 'img/Gapura sambong.png', ket: 'Gapura Sambong' },
     { src: 'img/mushola.png', ket: 'Mushola Rt3/Rw2 Sambong' },
-    { src: 'img/galeri-3.svg', ket: 'Lomba 17 Agustus' },
+    { src: 'img/0302logo.png', ket: 'Media Warga Sambong' },
     { src: 'img/galeri-4.svg', ket: 'Posyandu balita' }
   ]
 };
